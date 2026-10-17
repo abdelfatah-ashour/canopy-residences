@@ -1,0 +1,124 @@
+/*
+ * Canopy Residences design tokens — the single source for colour, type,
+ * spacing, radii, shadows, motion, focus and interaction states.
+ * Values in @theme also generate Tailwind utilities (bg-terracotta, text-xl…).
+ * GSAP reads the --motion-duration-* tokens at runtime (hooks/motionTokens.ts).
+ */
+
+@theme static {
+  /* Surfaces: warm stone and clay, lightest to deepest */
+  --color-plaster: #f1ece4;
+  --color-limestone: #e7e0d5;
+  --color-sandstone: #d8cdbd;
+  --color-clay: #c9b59e;
+  --color-clay-deep: #b8a690;
+  --color-umber: #3a2e27;
+
+  /* Text */
+  --color-ink: #2a2320; /* 11.8:1 on limestone */
+  --color-ink-muted: #5f534a; /* 5.7:1 on limestone */
+
+  /* The one accent: terracotta */
+  --color-terracotta: #a4462a; /* 4.6:1 on limestone, 5.1:1 plaster on it */
+  --color-terracotta-hover: #8a3a22;
+  --color-terracotta-press: #722f1b;
+  --color-terracotta-soft: #e48a66; /* accent on umber, 5.1:1 */
+
+  /* Illustration-only tone (never used for text) */
+  --color-ochre: #a8894f;
+
+  /* Feedback */
+  --color-error: #8f2418; /* 7.3:1 on plaster */
+  --color-error-surface: #f6e2da;
+
+  /* Type families (next/font variables set in app/layout.tsx) */
+  --font-display: var(--font-fraunces), 'Iowan Old Style', Georgia, serif;
+  --font-sans: var(--font-hanken), 'Helvetica Neue', Arial, sans-serif;
+
+  /* Type scale: 1.25 ratio for text, fluid steps for display */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.5625rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: clamp(1.75rem, 1.35rem + 1.5vw, 2.4rem);
+  --text-2xl--line-height: 1.15;
+  --text-3xl: clamp(2.1rem, 1.4rem + 2.8vw, 3.6rem);
+  --text-3xl--line-height: 1.04;
+  --text-display: clamp(3.25rem, 0.5rem + 6.6vw, 7rem);
+  --text-display--line-height: 0.9;
+
+  /* Radii: small for controls, medium for panels, large for figures */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 22px;
+
+  /* Shadows, tinted with umber rather than grey */
+  --shadow-raised: 0 1px 0 rgb(58 46 39 / 0.08), 0 14px 30px -18px rgb(58 46 39 / 0.45);
+  --shadow-overlay: 0 40px 90px -30px rgb(42 35 32 / 0.6);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 0.5rem + 3.2vw, 3.5rem);
+  --section-gap: clamp(4.5rem, 2.5rem + 6vw, 8.5rem);
+  --content-max: 1320px;
+  --measure: 62ch;
+  --header-height: 4.25rem;
+
+  /* Motion */
+  --motion-duration-fast: 160ms;
+  --motion-duration-base: 650ms;
+  --motion-duration-slow: 1100ms;
+  --motion-ease: var(--ease-out-soft);
+
+  /* Focus ring */
+  --focus-ring-color: var(--color-terracotta);
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+  --focus-ring: var(--focus-ring-width) solid var(--focus-ring-color);
+
+  /* Interaction states */
+  --state-hover-surface: rgb(42 35 32 / 0.06);
+  --state-press-surface: rgb(42 35 32 / 0.12);
+  --state-selected-surface: var(--color-plaster);
+  --state-disabled-surface: var(--color-sandstone);
+  --state-disabled-text: var(--color-ink-muted);
+  --state-disabled-opacity: 0.55;
+  --state-loading-stripe: rgb(241 236 228 / 0.28);
+  --state-error-border: var(--color-error);
+  --state-error-surface: var(--color-error-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+  }
+}
+
+/* Dark surfaces swap the accent and focus colour for the softer terracotta */
+.surface-dark {
+  --focus-ring-color: var(--color-terracotta-soft);
+  --state-hover-surface: rgb(241 236 228 / 0.08);
+  --state-press-surface: rgb(241 236 228 / 0.16);
+}
